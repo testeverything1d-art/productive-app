@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#08111c" />
+  <meta name="description" content="ZENITH OS — Ultimate offline-first productivity operating system." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+  <title>ZENITH OS — Ultimate Productivity Suite</title>
+</head>
+<body>
+  <div class="app-shell" id="appShell" aria-live="polite">
+    <header class="topbar" role="banner">
+      <div class="brand">
+        <span class="brand-badge">ZENITH</span>
+        <div>
+          <p class="brand-title">ZENITH OS</p>
+          <p class="brand-subtitle">The premium productivity operating system</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="commandPaletteButton" aria-label="Open command palette" title="Cmd+K">⌘</button>
+        <button class="icon-button" id="settingsButton" aria-label="Open settings">⚙️</button>
+        <button class="icon-button" id="refreshButton" aria-label="Refresh dashboard">⟳</button>
+      </div>
+    </header>
+
+    <div class="status-strip" aria-label="Application status">
+      <span id="offlineBadge" class="status-pill status-offline hidden">Offline mode</span>
+      <span id="syncBadge" class="status-pill status-sync">Sync complete</span>
+      <span class="status-pill status-release">v1.0.0</span>
+    </div>
+
+    <main class="workspace" id="workspace">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <nav class="sidebar-nav" aria-label="Module navigation">
+          <button class="nav-item active" data-module="dashboard" aria-label="Dashboard">Dashboard</button>
+          <button class="nav-item" data-module="planner" aria-label="Planner">Planner</button>
+          <button class="nav-item" data-module="calendar" aria-label="Calendar">Calendar</button>
+          <button class="nav-item" data-module="subjects" aria-label="Subjects">Subjects</button>
+          <button class="nav-item" data-module="focus" aria-label="Focus">Focus</button>
+          <button class="nav-item" data-module="journal" aria-label="Journal">Journal</button>
+          <button class="nav-item" data-module="analytics" aria-label="Analytics">Analytics</button>
+          <button class="nav-item" data-module="goals" aria-label="Goals">Goals</button>
+          <button class="nav-item" data-module="health" aria-label="Health">Health</button>
+        </nav>
+        <div class="sidebar-quick" aria-label="Quick actions">
+          <p class="sidebar-label">Quick actions</p>
+          <button class="quick-action" data-action="addTask">Add Task</button>
+          <button class="quick-action" data-action="startFocus">Start Focus</button>
+          <button class="quick-action" data-action="logMood">Log Mood</button>
+          <button class="quick-action" data-action="openJournal">Open Journal</button>
+        </div>
+      </aside>
+
+      <section class="panel content-panel active" id="dashboardPanel" role="region" aria-labelledby="dashboardTitle">
+        <div class="dashboard-grid">
+          <section class="card hero-card">
+            <div class="hero-copy">
+              <p class="eyebrow">Good day, Commander</p>
+              <h1 id="dashboardTitle">Your Zenith Command Center</h1>
+              <p class="hero-description">Real-time progress, intelligent routines, and ambient productivity all in one premium workspace.</p>
+            </div>
+            <div class="hero-metrics">
+              <div class="metric-card">
+                <span>XP</span>
+                <strong id="xpCount">4,820</strong>
+                <small>Level 12</small>
+              </div>
+              <div class="metric-card">
+                <span>Streak</span>
+                <strong id="streakCount">14</strong>
+                <small>days active</small>
+              </div>
+              <div class="metric-card">
+                <span>Focus</span>
+                <strong id="focusHours">18h</strong>
+                <small>this week</small>
+              </div>
+            </div>
+          </section>
+
+          <section class="card progress-card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Progress Ring</p>
+                <h2>Weekly mastery</h2>
+              </div>
+              <span class="badge badge-premium">Elite</span>
+            </div>
+            <div class="progress-ring" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" class="ring-bg"></circle>
+                <circle cx="60" cy="60" r="52" class="ring-fill"></circle>
+              </svg>
+              <div class="ring-label">
+                <strong id="progressPercent">86%</strong>
+                <small>productivity</small>
+              </div>
+            </div>
+          </section>
+
+          <section class="card overview-card">
+            <div class="card-header">
+              <h2>Quick summary</h2>
+              <p class="hint">Intelligent overview across tasks, focus, habits and mood.</p>
+            </div>
+            <div class="stats-grid">
+              <div class="stat">
+                <strong id="deadlineCount">7</strong>
+                <span>Upcoming deadlines</span>
+              </div>
+              <div class="stat">
+                <strong id="habitScore">92%</strong>
+                <span>Habit consistency</span>
+              </div>
+              <div class="stat">
+                <strong id="moodScore">8.7</strong>
+                <span>Current mood</span>
+              </div>
+              <div class="stat">
+                <strong id="taskFocusScore">84</strong>
+                <span>Productivity index</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card feed-card">
+            <div class="card-header">
+              <div>
+                <h2>Achievement Showcase</h2>
+                <p class="hint">Completed, unlocked and rising status.</p>
+              </div>
+              <button class="mini-button" data-action="seeAllAchievements">View all</button>
+            </div>
+            <div class="achievement-grid" id="achievementGrid" aria-live="polite"></div>
+          </section>
+
+          <section class="card mission-card">
+            <div class="card-header">
+              <h2>Mission stream</h2>
+              <p class="hint">Next smart actions and focus animations.</p>
+            </div>
+            <div class="mission-list" id="missionList" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="panel content-panel" id="plannerPanel" role="region" aria-labelledby="plannerTitle">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Planner</p>
+            <h2 id="plannerTitle">Tasks & workflows</h2>
+          </div>
+          <div class="panel-controls">
+            <input type="search" id="taskSearch" placeholder="Search tasks..." aria-label="Search tasks" />
+            <button class="button" id="newTaskButton">New task</button>
+          </div>
+        </div>
+        <div class="task-toolbar" aria-label="Task filters">
+          <button class="pill active" data-filter="all">All</button>
+          <button class="pill" data-filter="today">Today</button>
+          <button class="pill" data-filter="important">Priority</button>
+          <button class="pill" data-filter="tagged">Tagged</button>
+          <button class="pill" data-filter="completed">Done</button>
+        </div>
+        <div class="task-list" id="taskList" aria-live="polite"></div>
+      </section>
+
+      <section class="panel content-panel" id="calendarPanel" role="region" aria-labelledby="calendarTitle">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Calendar</p>
+            <h2 id="calendarTitle">Rhythm & schedule</h2>
+          </div>
+          <div class="panel-controls">
+            <button class="button ghost" id="prevMonth">←</button>
+            <button class="button ghost" id="nextMonth">→</button>
+          </div>
+        </div>
+        <div class="calendar-grid" id="calendarGrid" aria-label="Calendar month view"></div>
+        <div class="calendar-legend">
+          <span>Low</span><span>Medium</span><span>High</span><span>Peak</span>
+        </div>
+        <div class="event-timeline" id="eventTimeline"></div>
+      </section>
+
+      <section class="panel content-panel" id="subjectsPanel" role="region" aria-labelledby="subjectsTitle">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Subjects</p>
+            <h2 id="subjectsTitle">Mastery tracker</h2>
+          </div>
+          <div class="panel-controls">
+            <button class="button" id="addSubject">Add subject</button>
+          </div>
+        </div>
+        <div class="subject-grid" id="subjectGrid"></div>
+      </section>
+
+      <section class="panel content-panel" id="focusPanel" role="region" aria-labelledby="focusTitle">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Focus mode</p>
+            <h2 id="focusTitle">Pomodoro & calm flow</h2>
+          </div>
+          <div class="panel-controls">
+            <button class="button" id="startFocusButton">Start session</button>
+          </div>
+        </div>
+        <div class="focus-shell">
+          <div class="focus-card">
+            <div class="focus-ring" aria-hidden="true">
+              <svg viewBox="0 0 160 160">
+                <circle cx="80" cy="80" r="68" class="focus-ring-bg"></circle>
+                <circle cx="80" cy="80" r="68" class="focus-ring-fill"></circle>
+              </svg>
+              <div class="focus-label">
+                <strong id="focusTimer">25:00</strong>
+                <small id="focusPhase">Ready</small>
+              </div>
+            </div>
+            <div class="focus-meta">
+              <p>Ambient mode, breathing guide, and session clarity for deeper work.</p>
+              <div class="focus-stat">
+                <span>Sessions</span><strong id="sessionCount">3</strong>
+              </div>
+              <div class="focus-stat">
+                <span>Total</span><strong id="sessionTotal">1h 45m</strong>
+              </div>
+            </div>
+          </div>
+          <div class="focus-log" id="focusLog"></div>
+        </div>
+      </section>
+
+      <section class="panel content-panel" id="journalPanel" role="region" aria-labelledby="journalTitle">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Journal</p>
+            <h2 id="journalTitle">Reflect & plan</h2>
+          </div>
+          <div class="panel-controls">
+            <button class="button" id="newJournalEntry">New entry</button>
+            <button class="button ghost" id="exportJournal">Export</button>
+          </div>
+        </div>
+        <div class="journal-grid">
+          <div class="journal-list" id="journalList"></div>
+          <div class="journal-summary card">
+            <p class="eyebrow">Mood snapshot</p>
+            <strong id="journalMood">Calm</strong>
+            <div class="mood-bar">
+              <span>7.8</span>
+              <div class="mood-track"><div class="mood-level"></div></div>
+            </div>
+            <p class="hint">Daily journaling improves clarity and resilience.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel content-panel" id="analyticsPanel" role="region" aria-labelledby="analyticsTitle">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Analytics</p>
+            <h2 id="analyticsTitle">Intelligent insights</h2>
+          </div>
+          <div class="panel-controls">
+            <button class="button ghost" id="refreshAnalytics">Refresh</button>
+          </div>
+        </div>
+        <div class="analytics-grid">
+          <div class="chart-card">
+            <h3>Productivity trend</h3>
+            <canvas id="productivityChart" aria-label="Productivity trend chart"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>Focus hours</h3>
+            <canvas id="focusChart" aria-label="Focus hours chart"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>Mood rhythm</h3>
+            <canvas id="moodChart" aria-label="Mood rhythm chart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel content-panel" id="goalsPanel" role="region" aria-labelledby="goalsTitle">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Goals</p>
+            <h2 id="goalsTitle">Milestones & quests</h2>
+          </div>
+          <div class="panel-controls">
+            <button class="button" id="newGoal">New goal</button>
+          </div>
+        </div>
+        <div class="goal-grid" id="goalGrid"></div>
+      </section>
+
+      <section class="panel content-panel" id="healthPanel" role="region" aria-labelledby="healthTitle">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Health</p>
+            <h2 id="healthTitle">Wellness metrics</h2>
+          </div>
+          <div class="panel-controls">
+            <button class="button ghost" id="logMoodButton">Log mood</button>
+          </div>
+        </div>
+        <div class="health-grid">
+          <div class="health-card">
+            <h3>Energy</h3>
+            <strong id="energyScore">82%</strong>
+          </div>
+          <div class="health-card">
+            <h3>Sleep quality</h3>
+            <strong id="sleepScore">79%</strong>
+          </div>
+          <div class="health-card">
+            <h3>Wellness</h3>
+            <strong id="wellnessScore">88%</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="fab-panel" aria-label="Floating action button">
+      <button class="fab" id="fabAction" aria-label="Open quick actions">+</button>
+      <div class="fab-menu" id="fabMenu" aria-label="Floating quick actions">
+        <button class="fab-item" data-action="addTask">Task</button>
+        <button class="fab-item" data-action="startFocus">Focus</button>
+        <button class="fab-item" data-action="newJournalEntry">Journal</button>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="commandPalette" role="dialog" aria-modal="true" aria-labelledby="commandPaletteTitle">
+      <div class="overlay-panel">
+        <div class="overlay-header">
+          <div>
+            <h2 id="commandPaletteTitle">Command palette</h2>
+            <p class="hint">Use keyboard shortcuts to navigate quickly.</p>
+          </div>
+          <button class="icon-button" id="closePalette" aria-label="Close command palette">×</button>
+        </div>
+        <input type="text" id="paletteSearch" placeholder="Type a command or module..." aria-label="Search commands" />
+        <div class="command-list" id="commandList"></div>
+      </div>
+    </div>
+
+    <div class="modal hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <div>
+            <h2 id="settingsTitle">Settings</h2>
+            <p class="hint">Customize your Zenith OS experience.</p>
+          </div>
+          <button class="icon-button" id="closeSettings" aria-label="Close settings">×</button>
+        </div>
+        <div class="modal-content settings-grid">
+          <div class="setting">
+            <label for="themeSelect">Theme</label>
+            <select id="themeSelect">
+              <option value="Light">Light</option>
+              <option value="Dark">Dark</option>
+              <option value="AMOLED">AMOLED</option>
+              <option value="Ocean" selected>Ocean</option>
+              <option value="Nature">Nature</option>
+              <option value="Cyberpunk">Cyberpunk</option>
+            </select>
+          </div>
+          <div class="setting">
+            <label for="primaryColor">Primary color</label>
+            <input type="color" id="primaryColor" value="#52c7ff" />
+          </div>
+          <div class="setting">
+            <label for="fontScale">Font scale</label>
+            <input type="range" id="fontScale" min="0.85" max="1.25" step="0.05" value="1" />
+          </div>
+          <div class="setting">
+            <label for="radiusScale">Radius</label>
+            <input type="range" id="radiusScale" min="0.65" max="1.35" step="0.05" value="1" />
+          </div>
+          <div class="setting setting-full">
+            <label><input type="checkbox" id="motionToggle" /> Reduce motion</label>
+          </div>
+          <div class="setting setting-full">
+            <label><input type="checkbox" id="compactToggle" /> Compact mode</label>
+          </div>
+          <div class="setting setting-full">
+            <label>Security</label>
+            <button class="button ghost" id="setPinButton">Set PIN lock</button>
+          </div>
+          <div class="setting setting-full">
+            <label>Data</label>
+            <div class="data-actions">
+              <button class="button ghost" id="exportData">Export data</button>
+              <button class="button ghost danger" id="resetData">Reset system</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal hidden" id="journalEditor" role="dialog" aria-modal="true" aria-labelledby="journalEditorTitle">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <div>
+            <h2 id="journalEditorTitle">New journal entry</h2>
+          </div>
+          <button class="icon-button" id="closeJournalEditor" aria-label="Close journal editor">×</button>
+        </div>
+        <div class="modal-content journal-editor">
+          <label for="journalMoodSelect">Mood</label>
+          <select id="journalMoodSelect">
+            <option value="Calm">Calm</option>
+            <option value="Inspired">Inspired</option>
+            <option value="Focused">Focused</option>
+            <option value="Energetic">Energetic</option>
+            <option value="Reflective">Reflective</option>
+          </select>
+          <label for="journalText">Entry</label>
+          <textarea id="journalText" rows="10" placeholder="Write your reflection, ideas, and next steps..." aria-label="Journal entry"></textarea>
+          <div class="voice-notes" id="voiceNotesControls" aria-live="polite"></div>
+          <div class="modal-actions">
+            <button class="button" id="saveJournal">Save entry</button>
+            <button class="button ghost" id="discardJournal">Discard</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+    <div class="sr-only" id="liveRegion" aria-live="assertive"></div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
